@@ -106,7 +106,7 @@ async function handleOAuth(request, step, env) {
   const url = new URL(request.url);
   const id = env.GITHUB_CLIENT_ID, secret = env.GITHUB_CLIENT_SECRET;
   if (!id || !secret) {
-    return popupResult('error', { provider: 'github', error: 'GitHub sign-in is not set up for this site. Close this window and use "Sign in with token", or see README → "GitHub sign-in".' });
+    return popupResult('error', { provider: 'github', error: 'GitHub sign-in is not set up for this site. Close this window and use "Sign In Using Access Token", or see README → "GitHub sign-in".' });
   }
   const secure = url.protocol === 'https:' ? '; Secure' : '';
   const cookie = 'artizt_oauth_state';
