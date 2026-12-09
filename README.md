@@ -70,14 +70,8 @@ Content lives in `content/` as JSON, images in `public/uploads/`. Shared styles 
 
 ## This repository
 
-The repo root is the **profile template** – that's what the deploy buttons copy.
-The **artizt.net** landing page lives in [`www/`](www/) (plain static HTML, no build step).
-
-To deploy artizt.net itself: create a project on any host from this repo and set
-**Root / Base directory = `www`**, no build command. The template repo URL used by the
-buttons is set in `www/deploy.js`.
-
-If you deployed your own profile from the template, you can delete the `www/` folder – your site doesn't use it.
+This repository is the **profile template**, which is what the deploy buttons copy.
+The artizt.net landing page lives in its own repository.
 
 ## How it's built
 
@@ -89,7 +83,6 @@ src/core.js         contact + CRM API (Web standard Request/Response)
 src/adapters/       Upstash (Vercel), Netlify Blobs, Cloudflare KV, memory
 api/index.js        Vercel entry      netlify/functions/api.mjs  Netlify entry
 worker.js           Cloudflare entry  vercel.json · netlify.toml · wrangler.jsonc
-www/                artizt.net landing page (not part of your profile site)
 ```
 
 ## Security notes

@@ -14,7 +14,7 @@ const readDir = (d) => existsSync(d)
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const safeUrl = (u) => (/^(https?:|mailto:|tel:|\/)/i.test(String(u || '').trim()) ? esc(u) : '#');
 const paragraphs = (t) => String(t || '').split(/\n\s*\n/).map((p) => `<p>${esc(p.trim()).replace(/\n/g, '<br>')}</p>`).join('');
-const safeColor = (c) => (/^#[0-9a-f]{3,8}$/i.test(c || '') ? c : '#e4572e');
+const safeColor = (c) => (/^#[0-9a-f]{3,8}$/i.test(c || '') ? c : '#2b44ff');
 
 const profile = readJson(join(root, 'content/profile.json'));
 const works = readDir(join(root, 'content/works')).sort((a, b) => (a.order ?? 99) - (b.order ?? 99) || String(b.year).localeCompare(String(a.year)));
