@@ -1,5 +1,5 @@
 // Single place to configure the template repository.
-const REPO = 'https://github.com/laurilehto/artizt';
+const REPO = 'https://github.com/LehtoPro/artizt';
 
 const enc = encodeURIComponent;
 const links = {
