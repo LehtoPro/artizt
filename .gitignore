@@ -1,0 +1,6 @@
+node_modules/
+dist/
+.dev.vars
+.vercel/
+.netlify/
+.wrangler/

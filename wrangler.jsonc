@@ -1,0 +1,15 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "artizt-profile",
+  "main": "worker.js",
+  "compatibility_date": "2026-11-01",
+  "build": { "command": "node scripts/build.mjs" },
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  },
+  // Provisioned automatically by the Deploy to Cloudflare button.
+  "kv_namespaces": [{ "binding": "CRM" }],
+  "observability": { "enabled": true }
+}

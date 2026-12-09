@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Contacts · Admin</title><link rel="stylesheet" href="/admin/admin.css"></head>
+<body>
+<form class="login" id="login" hidden>
+  <img src="/admin/logo.svg" width="40" height="40" alt="">
+  <h1>Contacts</h1>
+  <input type="password" id="pw" placeholder="Admin password" autocomplete="current-password" required>
+  <button class="primary">Sign in</button>
+  <p class="err" id="login-err"></p>
+</form>
+
+<div id="app" hidden>
+  <header class="top">
+    <a href="/admin/">←</a><h1>Contacts</h1>
+    <button id="add">+ Add</button>
+    <button id="export">Export CSV</button>
+    <button id="logout">Sign out</button>
+  </header>
+  <div class="layout">
+    <aside class="list">
+      <div class="filters"><input id="q" type="search" placeholder="Search name, email, tag…"></div>
+      <div class="stats" id="stats"></div>
+      <div id="items"></div>
+    </aside>
+    <section class="detail" id="detail"><p class="empty">Select a contact</p></section>
+  </div>
+</div>
+
+<dialog id="dlg">
+  <form method="dialog" id="add-form">
+    <h3 style="margin:0">New contact</h3>
+    <input name="name" placeholder="Name">
+    <input name="email" type="email" placeholder="Email">
+    <input name="phone" placeholder="Phone">
+    <input name="company" placeholder="Company / organisation">
+    <textarea name="message" rows="3" placeholder="What is it about?"></textarea>
+    <div class="actions"><button class="primary" value="save">Save</button><button value="cancel" formnovalidate>Cancel</button></div>
+  </form>
+</dialog>
+<script src="crm.js"></script>
+</body></html>

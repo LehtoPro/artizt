@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>artizt – your artist site, CMS and CRM in one click</title>
+<meta name="description" content="Free, open-source profile site for artists with a built-in CMS and CRM. Deploy to Vercel, Netlify or Cloudflare in one click. You own everything.">
+<meta property="og:title" content="artizt – your artist site in one click">
+<meta property="og:description" content="Profile site + CMS + CRM. Free, open source, hosted on your own Vercel, Netlify or Cloudflare account.">
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="nav wrap">
+  <a class="brand" href="/"><img src="/favicon.svg" width="28" height="28" alt="">artizt</a>
+  <nav><a href="#how">How it works</a><a href="#features">Features</a><a href="#faq">FAQ</a><a class="gh" data-repo-link href="#">GitHub</a></nav>
+</header>
+
+<main>
+<section class="hero wrap">
+  <p class="eyebrow">Free · open source · yours</p>
+  <h1>Your artist site,<br><em>live in one click.</em></h1>
+  <p class="lead">A beautiful profile page with a built-in CMS for your work and a simple CRM for enquiries and commissions. Hosted on your own account – free on every major platform.</p>
+
+  <div class="deploy" id="deploy">
+    <a class="host vercel" data-host="vercel" href="#">
+      <svg viewBox="0 0 76 65" aria-hidden="true"><path d="M37.5 0 75 65H0z" fill="currentColor"/></svg>
+      <span><strong>Deploy to Vercel</strong><small>CRM data in Upstash Redis</small></span>
+    </a>
+    <a class="host netlify" data-host="netlify" href="#">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2 38 20 20 38 2 20z" fill="currentColor"/><path d="M14 20h12M20 14v12" stroke="#fff" stroke-width="3"/></svg>
+      <span><strong>Deploy to Netlify</strong><small>CRM data in Netlify Blobs</small></span>
+    </a>
+    <a class="host cloudflare" data-host="cloudflare" href="#">
+      <svg viewBox="0 0 48 32" aria-hidden="true"><path d="M38 14a10 10 0 0 0-19-3A8 8 0 0 0 8 18a7 7 0 0 0 0 14h30a9 9 0 0 0 0-18z" fill="currentColor"/></svg>
+      <span><strong>Deploy to Cloudflare</strong><small>CRM data in Workers KV</small></span>
+    </a>
+  </div>
+  <p class="fine">You'll sign in with GitHub, pick a CRM password, and get your own copy of the code. Takes about two minutes.</p>
+</section>
+
+<section class="preview wrap" aria-hidden="true">
+  <div class="browser">
+    <div class="bar"><i></i><i></i><i></i><span>yourname.vercel.app</span></div>
+    <div class="mock">
+      <div class="m-hero"><div class="m-avatar"></div><div><div class="m-line w40"></div><div class="m-title">Aino Artist</div><div class="m-line w60"></div><div class="m-pills"><b></b><b></b><b class="a"></b></div></div></div>
+      <div class="m-grid"><div class="g1"></div><div class="g2"></div><div class="g3"></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="how" class="wrap section">
+  <h2>How it works</h2>
+  <ol class="steps">
+    <li><span>1</span><h3>Pick a host</h3><p>Click Vercel, Netlify or Cloudflare. They copy the artizt template into your GitHub and put it online.</p></li>
+    <li><span>2</span><h3>Add your work</h3><p>Open <code>/admin</code> on your new site. Write your bio, upload images, add exhibitions – no code.</p></li>
+    <li><span>3</span><h3>Get enquiries</h3><p>Messages from your contact form land in your CRM. Track every lead from first email to booked commission.</p></li>
+  </ol>
+</section>
+
+<section id="features" class="wrap section">
+  <h2>Everything an artist needs. Nothing you don't.</h2>
+  <div class="features">
+    <article><h3>Profile site</h3><p>Bio, works gallery, upcoming events, links and contact form. Fast, accessible, light & dark mode. No ads, no tracking.</p></article>
+    <article><h3>CMS</h3><p>Edit content in the browser. Every change is saved to your own GitHub repository – full history, nothing locked in.</p></article>
+    <article><h3>CRM</h3><p>Contacts with status, deal value, follow-up dates, tags and notes. Add clients manually, export to CSV anytime.</p></article>
+    <article><h3>Notifications</h3><p>Optional Slack or Discord ping for every new enquiry, so you never miss a commission.</p></article>
+    <article><h3>Your domain</h3><p>Connect <em>yourname.com</em> in your host's dashboard. Free HTTPS included.</p></article>
+    <article><h3>You own it</h3><p>MIT-licensed code in your account, data in your hosting. No subscription, no platform risk.</p></article>
+  </div>
+</section>
+
+<section id="faq" class="wrap section faq">
+  <h2>Questions</h2>
+  <details><summary>Does it cost anything?</summary><p>artizt is free and open source. Vercel, Netlify and Cloudflare all have free plans that comfortably fit an artist site.</p></details>
+  <details><summary>Which host should I choose?</summary><p>All three work the same way. If you have no preference, Netlify is the simplest – CRM storage needs no setup at all. Cloudflare has the most generous free tier.</p></details>
+  <details><summary>Do I need to know how to code?</summary><p>No. You need a free GitHub account. After deploying, everything happens in your site's <code>/admin</code> pages.</p></details>
+  <details><summary>How do I sign in to the CMS?</summary><p>With a GitHub personal access token limited to your site's repository. The README has a step-by-step guide.</p></details>
+  <details><summary>Where is my contact data stored?</summary><p>In your own hosting account (Upstash on Vercel, Blobs on Netlify, KV on Cloudflare) – never in a public repository and never on artizt servers. There are no artizt servers.</p></details>
+</section>
+
+<section class="cta wrap">
+  <h2>Ready when you are.</h2>
+  <a class="button" href="#deploy">Create my site</a>
+  <a class="button ghost" data-repo-link href="#">View on GitHub</a>
+</section>
+</main>
+
+<footer class="wrap"><span>artizt.net · open source under MIT</span><a data-repo-link href="#">GitHub</a></footer>
+<script src="/deploy.js"></script>
+</body>
+</html>

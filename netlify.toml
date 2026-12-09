@@ -1,0 +1,14 @@
+[build]
+  command = "node scripts/build.mjs"
+  publish = "dist"
+
+[functions]
+  node_bundler = "esbuild"
+
+[template.environment]
+  ADMIN_PASSWORD = "Password for the CRM at /admin/crm (choose a long one)"
+
+[[headers]]
+  for = "/admin/*"
+  [headers.values]
+    X-Robots-Tag = "noindex"

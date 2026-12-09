@@ -1,0 +1,16 @@
+{
+  "name": "Aino Artist",
+  "role": "Painter & illustrator",
+  "location": "Helsinki, Finland",
+  "tagline": "Colour, light and quiet northern landscapes.",
+  "bio": "I paint large-scale oil works inspired by Nordic light and the changing seasons.\n\nMy work has been exhibited in Finland, Sweden and Germany. I take commissions, teach workshops and collaborate with brands and publishers.",
+  "avatar": "/uploads/avatar.svg",
+  "accent": "#e4572e",
+  "email": "hello@example.com",
+  "links": [
+    { "label": "Instagram", "url": "https://instagram.com/" },
+    { "label": "Shop", "url": "https://example.com/shop" }
+  ],
+  "contact_title": "Commissions & enquiries",
+  "contact_text": "Tell me about your project, exhibition or commission – I usually reply within two days."
+}
