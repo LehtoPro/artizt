@@ -1,0 +1,12 @@
+# Files the template-update workflow never changes in your site.
+# Patterns are git pathspecs, one per line.
+
+# Your content and images (edited in the CMS)
+content/
+public/uploads/
+
+# Workflow files can't be updated with the default Actions token
+.github/workflows/
+
+# Holds your Cloudflare KV namespace id after a Deploy to Cloudflare
+wrangler.jsonc

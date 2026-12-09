@@ -1,0 +1,38 @@
+# Template updates (opt-in).
+#
+# Checks LehtoPro/artizt once a week and opens a pull request with any template
+# changes. Your own content (texts, works, events, images) is never touched;
+# see .github/.templatesyncignore.
+#
+# Off by default. To turn it on in your site's repository:
+#   1. Settings → Secrets and variables → Actions → Variables → New repository
+#      variable: TEMPLATE_SYNC = true
+#   2. Settings → Actions → General → Workflow permissions: tick
+#      "Allow GitHub Actions to create and approve pull requests".
+# To turn it off again, delete the variable or set it to anything else.
+
+name: Template updates
+
+on:
+  schedule:
+    - cron: '17 6 * * 1' # Mondays 06:17 UTC
+  workflow_dispatch:
+
+jobs:
+  sync:
+    # Never runs in the template itself, and only when the site owner opted in.
+    if: vars.TEMPLATE_SYNC == 'true' && github.repository != 'LehtoPro/artizt'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v6
+      - uses: AndreasAugustin/actions-template-sync@v2
+        with:
+          source_repo_path: LehtoPro/artizt
+          upstream_branch: main
+          pr_title: 'Template update from artizt'
+          pr_labels: template-update
+          pr_commit_msg: 'Update from the artizt template'
+          is_pr_cleanup: true
