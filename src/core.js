@@ -72,6 +72,82 @@ const toCsv = (rows) => {
   ).join(','))].join('\n');
 };
 
+// ---- GitHub sign-in for the CMS (OAuth, Decap/Sveltia popup protocol) ----
+// Needs GITHUB_CLIENT_ID and GITHUB_CLIENT_SECRET from a GitHub OAuth app whose
+// callback URL is https://<your site>/api/callback.
+const SCOPES = new Set(['repo', 'public_repo', 'user', 'read:user', 'user:email']);
+
+const html = (body, status = 200, headers = {}) =>
+  new Response(`<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><title>Sign in</title>${body}`, {
+    status,
+    headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', ...headers },
+  });
+
+const getCookie = (request, name) =>
+  (request.headers.get('cookie') || '').split(/;\s*/).find((c) => c.startsWith(name + '='))?.slice(name.length + 1) || '';
+
+// Sends the result to the CMS window that opened this popup, same origin only.
+function popupResult(status, payload, extraHeaders = {}) {
+  const msg = JSON.stringify(`authorization:github:${status}:${JSON.stringify(payload)}`).replace(/</g, '\\u003c');
+  const text = status === 'success' ? 'Signed in. You can close this window.' : String(payload.error || 'Sign-in failed.');
+  return html(`<p>${text.replace(/[<>&]/g, '')}</p><script>
+(() => {
+  const o = window.opener; if (!o) return;
+  window.addEventListener('message', (e) => {
+    if (e.origin !== location.origin || e.data !== 'authorizing:github') return;
+    o.postMessage(${msg}, location.origin);
+  });
+  o.postMessage('authorizing:github', location.origin);
+})();
+</script>`, 200, extraHeaders);
+}
+
+async function handleOAuth(request, step, env) {
+  const url = new URL(request.url);
+  const id = env.GITHUB_CLIENT_ID, secret = env.GITHUB_CLIENT_SECRET;
+  if (!id || !secret) {
+    return popupResult('error', { provider: 'github', error: 'GitHub sign-in is not set up for this site. Close this window and use "Sign In Using Access Token", or see README → "GitHub sign-in".' });
+  }
+  const secure = url.protocol === 'https:' ? '; Secure' : '';
+  const cookie = 'artizt_oauth_state';
+
+  if (step === 'auth') {
+    const scope = (url.searchParams.get('scope') || 'repo').split(/[\s,]+/).filter((s) => SCOPES.has(s)).join(',') || 'repo';
+    const state = crypto.randomUUID();
+    const target = new URL('https://github.com/login/oauth/authorize');
+    target.searchParams.set('client_id', id);
+    target.searchParams.set('redirect_uri', `${url.origin}/api/callback`);
+    target.searchParams.set('scope', scope);
+    target.searchParams.set('state', state);
+    return new Response(null, {
+      status: 302,
+      headers: {
+        location: target.toString(),
+        'cache-control': 'no-store',
+        'set-cookie': `${cookie}=${state}; Path=/api; HttpOnly; SameSite=Lax; Max-Age=600${secure}`,
+      },
+    });
+  }
+
+  // step === 'callback'
+  const clear = { 'set-cookie': `${cookie}=; Path=/api; HttpOnly; SameSite=Lax; Max-Age=0${secure}` };
+  const code = url.searchParams.get('code');
+  const state = url.searchParams.get('state');
+  if (!code || !state || !safeEqual(state, getCookie(request, cookie))) {
+    return popupResult('error', { provider: 'github', error: 'Sign-in expired or was tampered with. Please try again.' }, clear);
+  }
+  const res = await fetch('https://github.com/login/oauth/access_token', {
+    method: 'POST',
+    headers: { accept: 'application/json', 'content-type': 'application/json' },
+    body: JSON.stringify({ client_id: id, client_secret: secret, code, redirect_uri: `${url.origin}/api/callback` }),
+  }).catch(() => null);
+  const data = res ? await res.json().catch(() => ({})) : {};
+  if (!data.access_token) {
+    return popupResult('error', { provider: 'github', error: `GitHub refused the sign-in${data.error ? ` (${data.error})` : ''}.` }, clear);
+  }
+  return popupResult('success', { token: data.access_token, provider: 'github' }, clear);
+}
+
 /**
  * @param {Request} request
  * @param {string} path  path after /api/, e.g. "contact" or "crm/contacts/abc"
@@ -84,6 +160,10 @@ export async function handleApi(request, path, store, env = {}) {
 
   if (parts[0] === 'health') {
     return json({ ok: true, storage: !!store, adminConfigured: !!env.ADMIN_PASSWORD });
+  }
+
+  if ((parts[0] === 'auth' || parts[0] === 'callback') && method === 'GET') {
+    return handleOAuth(request, parts[0], env);
   }
 
   if (!store) {

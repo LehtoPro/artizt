@@ -8,7 +8,11 @@ import { memoryStore } from '../src/adapters/memory.js';
 
 const dist = join(dirname(fileURLToPath(import.meta.url)), '..', 'dist');
 const port = Number(process.env.PORT || 8787);
-const env = { ADMIN_PASSWORD: process.env.ADMIN_PASSWORD || 'dev' };
+const env = {
+  ADMIN_PASSWORD: process.env.ADMIN_PASSWORD || 'dev',
+  GITHUB_CLIENT_ID: process.env.GITHUB_CLIENT_ID,
+  GITHUB_CLIENT_SECRET: process.env.GITHUB_CLIENT_SECRET,
+};
 const store = memoryStore();
 const types = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.yml': 'text/yaml', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp' };
 
