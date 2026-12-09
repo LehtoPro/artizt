@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f2647"/><stop offset=".45" stop-color="#7a4b6b"/><stop offset=".72" stop-color="#e98a4b"/><stop offset="1" stop-color="#f6c27a"/></linearGradient>
+<radialGradient id="sun" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#fff4d6"/><stop offset=".35" stop-color="#ffd28a" stop-opacity=".95"/><stop offset="1" stop-color="#f08a4b" stop-opacity="0"/></radialGradient>
+<filter id="brush" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".012 .06" numOctaves="3" seed="4"/><feDisplacementMap in="SourceGraphic" scale="38"/></filter>
+<filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .5 0"/></filter>
+</defs>
+<rect width="1600" height="1000" fill="url(#sky)"/>
+<g filter="url(#brush)">
+<circle cx="1080" cy="560" r="300" fill="url(#sun)"/>
+<path d="M-40 330 C 300 300 520 360 820 320 S 1400 280 1660 340" stroke="#f3b38a" stroke-width="22" fill="none" opacity=".25"/>
+<path d="M-40 420 C 260 400 600 450 900 410 S 1400 390 1660 430" stroke="#ffd9a8" stroke-width="14" fill="none" opacity=".2"/>
+<path d="M-40 640 L 180 560 L 360 610 L 560 520 L 760 600 L 980 540 L 1200 610 L 1420 560 L 1660 620 V 1040 H -40 Z" fill="#5a3a5c" opacity=".85"/>
+<path d="M-40 720 C 200 660 420 700 640 670 S 1080 640 1300 690 S 1560 700 1660 680 V 1040 H -40 Z" fill="#3a2a4a"/>
+<path d="M-40 800 C 260 770 520 800 820 780 S 1360 760 1660 790 V 1040 H -40 Z" fill="#c2643f" opacity=".55"/>
+<path d="M-40 840 C 300 820 640 850 980 830 S 1460 820 1660 840 V 1040 H -40 Z" fill="#1d1a2e"/>
+<path d="M700 852 C 860 846 1140 846 1300 852" stroke="#ffcf8f" stroke-width="10" opacity=".55" fill="none"/>
+<path d="M820 885 C 940 880 1100 880 1220 886" stroke="#ffcf8f" stroke-width="6" opacity=".35" fill="none"/>
+</g>
+<rect width="1600" height="1000" filter="url(#grain)" opacity=".35"/>
+</svg>

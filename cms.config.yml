@@ -24,12 +24,22 @@ collections:
         file: content/profile.json
         format: json
         fields:
+          - name: template
+            label: Template
+            widget: select
+            default: classic
+            hint: 'Classic – warm and simple. Canvas – a full-width hero image. Studio – a modern, bold layout.'
+            options:
+              - { label: Classic, value: classic }
+              - { label: Canvas (full-width hero image), value: canvas }
+              - { label: Studio (modern), value: studio }
           - { name: name, label: Name, widget: string }
           - { name: role, label: Role / discipline, widget: string, required: false }
           - { name: location, label: Location, widget: string, required: false }
           - { name: tagline, label: Tagline, widget: string, required: false }
           - { name: bio, label: Bio, widget: text, hint: 'Separate paragraphs with an empty line.' }
           - { name: avatar, label: Profile picture, widget: image, required: false }
+          - { name: hero_image, label: Hero image, widget: image, required: false, hint: 'Used by the Canvas template as the full-width background. Wide images (at least 2000 px) look best. If empty, your first work is used.' }
           - { name: accent, label: Accent colour, widget: color, default: '#e4572e' }
           - { name: email, label: Public email, widget: string, required: false }
           - name: links

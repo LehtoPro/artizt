@@ -1,0 +1,43 @@
+/* Canvas: full-width hero image, gallery-like body. Set the image in Profile → Hero image. */
+:root{--wrap:1240px}
+h1,h2,.work strong{font-family:var(--serif)}
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;color:#fff;isolation:isolate;
+  background:var(--hero,linear-gradient(135deg,#29335c,var(--accent))) center/cover no-repeat,#1b1b1d}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:
+  linear-gradient(180deg,rgba(0,0,0,.45) 0%,rgba(0,0,0,0) 28%,rgba(0,0,0,0) 45%,rgba(0,0,0,.72) 100%),
+  radial-gradient(120% 80% at 0% 100%,rgba(0,0,0,.4),transparent 60%)}
+.topnav{display:flex;justify-content:space-between;align-items:center;gap:20px;padding-top:24px;padding-bottom:24px}
+.topnav a{color:#fff;text-decoration:none}
+.topnav .brand{font-family:var(--serif);font-size:1.2rem;letter-spacing:.01em}
+.topnav span{display:flex;gap:24px;font-size:.88rem;letter-spacing:.08em;text-transform:uppercase}
+.topnav span a{opacity:.85;transition:opacity .2s}.topnav span a:hover{opacity:1}
+.hero-inner{margin-top:auto;padding-bottom:clamp(64px,10vh,120px)}
+.hero .eyebrow{color:rgba(255,255,255,.82)}
+.hero h1{font-size:clamp(3.4rem,12vw,10rem);line-height:.9;letter-spacing:-.035em;margin:.12em 0 .18em;font-weight:400;text-shadow:0 2px 40px rgba(0,0,0,.25)}
+.hero .tagline{color:rgba(255,255,255,.9);font-size:clamp(1.15rem,2.4vw,1.6rem);font-family:var(--serif);font-style:italic;max-width:34ch;margin-bottom:30px}
+.hero .pill{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.35);color:#fff;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.hero .pill:hover{background:rgba(255,255,255,.22);border-color:#fff}
+.hero .pill.solid{background:#fff;border-color:#fff;color:#111}
+.scroll-cue{position:absolute;right:var(--gutter);bottom:clamp(64px,10vh,120px);width:26px;height:42px;border:1.5px solid rgba(255,255,255,.7);border-radius:20px}
+.scroll-cue span{position:absolute;left:50%;top:8px;width:3px;height:8px;margin-left:-1.5px;border-radius:2px;background:#fff;animation:cue 1.8s ease-in-out infinite}
+@keyframes cue{0%{opacity:0;transform:translateY(0)}40%{opacity:1}100%{opacity:0;transform:translateY(14px)}}
+.section-title{font-size:clamp(2rem,5vw,3.6rem);font-weight:400;letter-spacing:-.02em}
+.sec-about .wrap{display:grid;grid-template-columns:1fr 2fr;gap:clamp(24px,5vw,72px)}
+.sec-about .prose{font-family:var(--serif);font-size:clamp(1.3rem,2.6vw,1.9rem);line-height:1.4;max-width:34ch}
+.sec-about .prose p+p{font-family:var(--sans);font-size:1.1rem;line-height:1.65;color:var(--muted);max-width:56ch}
+.sec-works{background:var(--fg);color:var(--bg)}
+.sec-works .section-title{color:var(--bg)}
+.sec-works .grid{display:block;columns:3 320px;column-gap:clamp(16px,3vw,36px)}
+.sec-works .work{break-inside:avoid;margin-bottom:clamp(28px,4vw,48px)}
+.sec-works .frame{background:transparent}
+.sec-works .work img{aspect-ratio:auto}
+.sec-works .year,.works small{color:color-mix(in srgb,var(--bg) 60%,var(--fg))}
+.work strong{font-size:1.25rem;font-weight:400;font-style:italic}
+.events time{font-family:var(--serif)}
+.events time b{font-weight:400;font-size:2.4rem}
+.contact-intro p:first-child{font-family:var(--serif);font-size:1.45rem;line-height:1.4}
+@media (max-width:760px){
+  .topnav span{display:none}
+  .sec-about .wrap{grid-template-columns:1fr}
+  .scroll-cue{display:none}
+}
