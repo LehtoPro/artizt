@@ -12,8 +12,11 @@ backend:
 
 media_folder: public/uploads
 public_folder: /uploads
-site_url: /
-logo_url: /admin/logo.svg
+# site_url is left out on purpose: Sveltia defaults it to the site's own origin and
+# rejects relative values such as "/".
+app_title: artizt
+logo:
+  src: /admin/logo.svg
 
 collections:
   - name: settings
