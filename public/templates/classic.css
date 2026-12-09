@@ -1,0 +1,19 @@
+/* Classic: warm paper, serif headings, round portrait. */
+h1,h2,.section-title{font-family:var(--serif)}
+.hero{padding:clamp(56px,11vw,128px) 0 clamp(40px,6vw,72px)}
+.hero-inner{display:flex;gap:clamp(28px,5vw,56px);align-items:center}
+.avatar{width:clamp(120px,16vw,184px);aspect-ratio:1;height:auto;border-radius:50%;object-fit:cover;flex:none;box-shadow:0 0 0 6px var(--bg),0 0 0 7px var(--line)}
+h1{font-size:clamp(2.6rem,7vw,4.6rem);line-height:1.02;letter-spacing:-.02em;margin:.18em 0 .22em}
+.tagline{font-size:clamp(1.1rem,2vw,1.3rem);max-width:38ch;margin-bottom:26px}
+.section .wrap{background:linear-gradient(var(--line),var(--line)) top center/calc(100% - 2*var(--gutter)) 1px no-repeat;padding-top:clamp(40px,6vw,64px)}
+.section{padding:0 0 clamp(48px,7vw,80px)}
+.section-title{font-size:clamp(1.6rem,3vw,2.1rem)}
+.sec-about .wrap{display:grid;grid-template-columns:minmax(140px,1fr) 3fr;gap:24px}
+.sec-about .section-title{font-size:.8rem;font-family:var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);padding-top:.5em}
+.frame{border-radius:var(--radius)}
+.work strong{font-family:var(--serif);font-size:1.15rem;font-weight:500}
+.contact-intro p:first-child{font-family:var(--serif);font-size:1.3rem;line-height:1.45}
+@media (max-width:760px){
+  .hero-inner{flex-direction:column;align-items:flex-start}
+  .sec-about .wrap{grid-template-columns:1fr}
+}

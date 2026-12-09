@@ -41,31 +41,104 @@ const repo = detectRepo() || 'OWNER/REPO';
 const branch = detectBranch() || 'main';
 
 // ---- Render ----
+// Templates: each one is a stylesheet in public/templates/ plus its own header markup.
+// The sections (about, works, events, contact) share markup so content works in all of them.
+const TEMPLATES = ['classic', 'canvas', 'studio'];
+const requested = String(process.env.TEMPLATE || profile.template || 'classic').toLowerCase();
+const template = TEMPLATES.includes(requested) ? requested : 'classic';
+if (template !== requested) console.warn(`! Unknown template "${requested}", using classic. Options: ${TEMPLATES.join(', ')}`);
+
 const accent = safeColor(profile.accent);
 const name = esc(profile.name);
 const desc = esc(profile.tagline || profile.role || '');
+const meta = [profile.role, profile.location].filter(Boolean).map(esc).join(' · ');
+const heroImage = profile.hero_image || works[0]?.image || '';
 
-const worksHtml = works.length ? `
-<section id="works" class="section">
-  <h2>Works</h2>
-  <div class="grid">
-    ${works.map((w) => `<figure class="work">
-      <img src="${safeUrl(w.image)}" alt="${esc(w.title)}" loading="lazy">
-      <figcaption><strong>${esc(w.title)}</strong>${w.year ? ` <span>${esc(w.year)}</span>` : ''}${w.description ? `<small>${esc(w.description)}</small>` : ''}</figcaption>
-    </figure>`).join('\n    ')}
+const section = (id, title, body, cls = '') => `
+<section id="${id}" class="section ${cls}">
+  <div class="wrap">
+    <h2 class="section-title">${title}</h2>
+    ${body}
   </div>
-</section>` : '';
+</section>`;
+
+const aboutHtml = profile.bio ? section('about', 'About', `<div class="prose">${paragraphs(profile.bio)}</div>`, 'sec-about') : '';
+
+const worksHtml = works.length ? section('works', 'Works', `<div class="grid">
+    ${works.map((w) => `<figure class="work">
+      <div class="frame"><img src="${safeUrl(w.image)}" alt="${esc(w.title)}" loading="lazy" decoding="async"></div>
+      <figcaption><strong>${esc(w.title)}</strong>${w.year ? `<span class="year">${esc(w.year)}</span>` : ''}${w.description ? `<small>${esc(w.description)}</small>` : ''}</figcaption>
+    </figure>`).join('\n    ')}
+  </div>`, 'sec-works') : '';
 
 const fmtDate = (d) => { try { return new Date(d + 'T12:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }); } catch { return esc(d); } };
-const eventsHtml = events.length ? `
-<section id="events" class="section">
-  <h2>Upcoming</h2>
-  <ul class="events">
-    ${events.map((e) => `<li><time datetime="${esc(e.date)}">${esc(fmtDate(e.date))}</time><div><strong>${e.url ? `<a href="${safeUrl(e.url)}">${esc(e.title)}</a>` : esc(e.title)}</strong><span>${esc(e.venue)}</span></div></li>`).join('\n    ')}
-  </ul>
-</section>` : '';
+const dateParts = (d) => { try { const x = new Date(d + 'T12:00:00'); return { day: x.getDate(), mon: x.toLocaleDateString('en-GB', { month: 'short' }), year: x.getFullYear() }; } catch { return { day: '', mon: esc(d), year: '' }; } };
+const eventsHtml = events.length ? section('events', 'Upcoming', `<ul class="events">
+    ${events.map((e) => { const p = dateParts(e.date); return `<li><time datetime="${esc(e.date)}" aria-label="${esc(fmtDate(e.date))}"><b>${p.day}</b><span>${esc(p.mon)} ${p.year}</span></time><div><strong>${e.url ? `<a href="${safeUrl(e.url)}">${esc(e.title)}</a>` : esc(e.title)}</strong>${e.venue ? `<span>${esc(e.venue)}</span>` : ''}</div></li>`; }).join('\n    ')}
+  </ul>`, 'sec-events') : '';
 
-const linksHtml = (profile.links || []).filter((l) => l.url).map((l) => `<a class="pill" href="${safeUrl(l.url)}" rel="me noopener" target="_blank">${esc(l.label || l.url)}</a>`).join('');
+const contactHtml = section('contact', esc(profile.contact_title || 'Contact'), `<div class="contact-grid">
+    <div class="contact-intro">
+      ${profile.contact_text ? `<p>${esc(profile.contact_text)}</p>` : ''}
+      ${profile.email ? `<p class="small">Or email <a href="mailto:${esc(profile.email)}">${esc(profile.email)}</a></p>` : ''}
+    </div>
+    <form id="contact-form" method="post" action="/api/contact">
+      <div class="row">
+        <label>Name<input name="name" required maxlength="120" autocomplete="name"></label>
+        <label>Email<input name="email" type="email" required maxlength="200" autocomplete="email"></label>
+      </div>
+      <label>Message<textarea name="message" rows="5" required maxlength="5000"></textarea></label>
+      <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+      <button type="submit">Send message</button>
+      <p class="status" role="status"></p>
+    </form>
+  </div>`, 'sec-contact');
+
+const linkPills = (profile.links || []).filter((l) => l.url).map((l) => `<a class="pill" href="${safeUrl(l.url)}" rel="me noopener" target="_blank">${esc(l.label || l.url)}</a>`).join('');
+const navLinks = [aboutHtml && ['about', 'About'], worksHtml && ['works', 'Works'], eventsHtml && ['events', 'Upcoming'], ['contact', 'Contact']]
+  .filter(Boolean).map(([id, label]) => `<a href="#${id}">${label}</a>`).join('');
+const avatar = (cls = 'avatar') => (profile.avatar ? `<img class="${cls}" src="${safeUrl(profile.avatar)}" alt="${name}">` : '');
+
+const headers = {
+  classic: () => `
+<header class="hero">
+  <div class="wrap hero-inner">
+    ${avatar()}
+    <div>
+      ${meta ? `<p class="eyebrow">${meta}</p>` : ''}
+      <h1>${name}</h1>
+      ${profile.tagline ? `<p class="tagline">${esc(profile.tagline)}</p>` : ''}
+      <nav class="links" aria-label="Links">${linkPills}<a class="pill solid" href="#contact">Get in touch</a></nav>
+    </div>
+  </div>
+</header>`,
+
+  canvas: () => `
+<header class="hero"${heroImage ? ` style="--hero:url('${safeUrl(heroImage)}')"` : ''}>
+  <nav class="topnav wrap" aria-label="Sections"><a class="brand" href="#">${name}</a><span>${navLinks}</span></nav>
+  <div class="wrap hero-inner">
+    ${meta ? `<p class="eyebrow">${meta}</p>` : ''}
+    <h1>${name}</h1>
+    ${profile.tagline ? `<p class="tagline">${esc(profile.tagline)}</p>` : ''}
+    <nav class="links" aria-label="Links">${linkPills}<a class="pill solid" href="#contact">Get in touch</a></nav>
+  </div>
+  <a class="scroll-cue" href="#${aboutHtml ? 'about' : worksHtml ? 'works' : 'contact'}" aria-label="Scroll down"><span></span></a>
+</header>`,
+
+  studio: () => `
+<div class="topbar"><nav class="wrap" aria-label="Sections"><a class="brand" href="#">${avatar('mark')}<span>${name}</span></a><span class="nav">${navLinks}</span></nav></div>
+<header class="hero">
+  <div class="wrap hero-inner">
+    <div class="hero-text">
+      ${meta ? `<p class="eyebrow"><span class="dot"></span>${meta}</p>` : ''}
+      <h1>${name}</h1>
+      ${profile.tagline ? `<p class="tagline">${esc(profile.tagline)}</p>` : ''}
+      <nav class="links" aria-label="Links"><a class="pill solid" href="#contact">Get in touch</a>${linkPills}</nav>
+    </div>
+    ${avatar()}
+  </div>
+</header>`,
+};
 
 const html = `<!doctype html>
 <html lang="en">
@@ -76,41 +149,21 @@ const html = `<!doctype html>
 <meta name="description" content="${desc}">
 <meta property="og:title" content="${name}">
 <meta property="og:description" content="${desc}">
-${profile.avatar ? `<meta property="og:image" content="${safeUrl(profile.avatar)}">` : ''}
+${profile.avatar || heroImage ? `<meta property="og:image" content="${safeUrl(template === 'canvas' && heroImage ? heroImage : profile.avatar || heroImage)}">` : ''}
 <link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/templates/${template}.css">
 <style>:root{--accent:${accent}}</style>
 </head>
-<body>
-<header class="hero">
-  ${profile.avatar ? `<img class="avatar" src="${safeUrl(profile.avatar)}" alt="${name}">` : ''}
-  <div>
-    <p class="eyebrow">${esc(profile.role)}${profile.location ? ' · ' + esc(profile.location) : ''}</p>
-    <h1>${name}</h1>
-    <p class="tagline">${esc(profile.tagline)}</p>
-    <nav class="links">${linksHtml}<a class="pill solid" href="#contact">Contact</a></nav>
-  </div>
-</header>
-<main>
-<section id="about" class="section about">${paragraphs(profile.bio)}</section>
+<body class="t-${template}">
+<a class="skip" href="#main">Skip to content</a>
+${headers[template]()}
+<main id="main">
+${aboutHtml}
 ${worksHtml}
 ${eventsHtml}
-<section id="contact" class="section contact">
-  <h2>${esc(profile.contact_title || 'Contact')}</h2>
-  <p>${esc(profile.contact_text || '')}</p>
-  <form id="contact-form" method="post" action="/api/contact">
-    <div class="row">
-      <label>Name<input name="name" required maxlength="120" autocomplete="name"></label>
-      <label>Email<input name="email" type="email" required maxlength="200" autocomplete="email"></label>
-    </div>
-    <label>Message<textarea name="message" rows="5" required maxlength="5000"></textarea></label>
-    <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
-    <button type="submit">Send message</button>
-    <p class="status" role="status"></p>
-  </form>
-  ${profile.email ? `<p class="small">Or email <a href="mailto:${esc(profile.email)}">${esc(profile.email)}</a></p>` : ''}
-</section>
+${contactHtml}
 </main>
-<footer><span>© ${new Date().getFullYear()} ${name}</span><a href="https://artizt.net">Made with artizt</a></footer>
+<footer><div class="wrap"><span>© ${new Date().getFullYear()} ${name}</span><a href="https://artizt.net">Made with artizt</a></div></footer>
 <script src="/contact.js" defer></script>
 </body>
 </html>`;
@@ -126,5 +179,5 @@ const cmsConfig = readFileSync(join(root, 'cms.config.yml'), 'utf8')
   .replace('branch: __BRANCH__', `branch: ${branch}`);
 writeFileSync(join(out, 'admin/cms/config.yml'), cmsConfig);
 
-console.log(`✓ Built ${works.length} works, ${events.length} upcoming events → dist/  (CMS repo: ${repo}@${branch})`);
+console.log(`✓ Built "${template}" template, ${works.length} works, ${events.length} upcoming events → dist/  (CMS repo: ${repo}@${branch})`);
 if (repo === 'OWNER/REPO') console.warn('! Could not detect GitHub repo. Set GITHUB_REPO=owner/name to enable the CMS.');

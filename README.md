@@ -18,6 +18,18 @@ Or start at **[artizt.net](https://artizt.net)**.
 | **CMS** – `/admin/cms` | [Sveltia CMS](https://github.com/sveltia/sveltia-cms). Edits are committed to your GitHub repo and your host rebuilds the site automatically. |
 | **CRM** – `/admin/crm` | Every contact-form message becomes a contact. Track status (new → contacted → negotiating → booked → done), deal value, follow-up date, tags and notes. Add contacts manually, export CSV. |
 
+## Templates
+
+Pick a look in the CMS under *Profile → Template* (or set `"template"` in `content/profile.json`):
+
+| Template | Look |
+|---|---|
+| `classic` (default) | Warm paper tones, serif headings, round portrait. |
+| `canvas` | A full-width hero image behind your name, gallery-style works. Set *Profile → Hero image* (wide, 2000 px+); without one, your first work is used. |
+| `studio` | A modern take on Classic: bold sans-serif type, sticky menu, card layout with a featured first work. |
+
+All templates support light and dark mode and use your accent colour. Try one locally with `TEMPLATE=canvas npm run dev`.
+
 ## After deploying
 
 1. **Open `/admin/`** on your new site.
@@ -54,7 +66,7 @@ npm run dev        # http://localhost:8787  (CRM password: dev, in-memory data)
 npm test           # API tests
 ```
 
-Content lives in `content/` as JSON, images in `public/uploads/`. The build (`scripts/build.mjs`) has no dependencies.
+Content lives in `content/` as JSON, images in `public/uploads/`. Shared styles are in `public/style.css`, each template's in `public/templates/`. The build (`scripts/build.mjs`) has no dependencies.
 
 ## This repository
 
