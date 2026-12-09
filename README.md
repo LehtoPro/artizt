@@ -59,6 +59,18 @@ CRM data never goes into your Git repository.
 
 On Cloudflare, add variables under *Worker → Settings → Variables and Secrets* (use *Secret* for `ADMIN_PASSWORD`); `GITHUB_REPO` / `CMS_BRANCH` go under *Settings → Build → Variables*.
 
+## Template updates (optional)
+
+Your site is a copy of this template, so it doesn't change when the template does. To get updates as pull requests you review and merge:
+
+1. In your site's repository, go to *Settings → Secrets and variables → Actions → Variables* and add a repository variable `TEMPLATE_SYNC` with the value `true`.
+2. Under *Settings → Actions → General → Workflow permissions*, tick **Allow GitHub Actions to create and approve pull requests**.
+3. Optional: run it now from *Actions → Template updates → Run workflow*. Otherwise it checks every Monday.
+
+It is off until you add the variable. Your content (`content/`, `public/uploads/`), workflow files and `wrangler.jsonc` are never changed; the list is in `.github/.templatesyncignore`. Read each update before merging: where you changed a template file yourself, the template's version wins in the PR.
+
+Sites created before December 2026 don't have the workflow yet: copy `.github/workflows/template-sync.yml` and `.github/.templatesyncignore` from this repository into yours first.
+
 ## Editing locally
 
 ```bash
