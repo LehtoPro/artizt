@@ -4,9 +4,9 @@ A fast, beautiful profile site for artists – with a built-in **CMS** (edit you
 
 Deploy your own copy in one click. No coding needed.
 
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Flaurilehto%2Fartizt&project-name=my-artist-profile&repository-name=my-artist-profile&env=ADMIN_PASSWORD&envDescription=Password%20for%20the%20CRM%20at%20%2Fadmin%2Fcrm&stores=%5B%7B%22type%22%3A%22integration%22%2C%22integrationSlug%22%3A%22upstash%22%2C%22productSlug%22%3A%22upstash-kv%22%2C%22protocol%22%3A%22storage%22%7D%5D)
-[![Deploy to Netlify](https://www.netlify.com/img/deploy/button.svg)](https://app.netlify.com/start/deploy?repository=https://github.com/laurilehto/artizt)
-[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/laurilehto/artizt)
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FLehtoPro%2Fartizt&project-name=my-artist-profile&repository-name=my-artist-profile&env=ADMIN_PASSWORD&envDescription=Password%20for%20the%20CRM%20at%20%2Fadmin%2Fcrm&stores=%5B%7B%22type%22%3A%22integration%22%2C%22integrationSlug%22%3A%22upstash%22%2C%22productSlug%22%3A%22upstash-kv%22%2C%22protocol%22%3A%22storage%22%7D%5D)
+[![Deploy to Netlify](https://www.netlify.com/img/deploy/button.svg)](https://app.netlify.com/start/deploy?repository=https://github.com/LehtoPro/artizt)
+[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/LehtoPro/artizt)
 
 Or start at **[artizt.net](https://artizt.net)**.
 
