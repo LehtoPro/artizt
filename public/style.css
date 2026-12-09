@@ -1,7 +1,7 @@
 /* Shared base for every template. Each template in /templates/*.css sets the look. */
 *,*::before,*::after{box-sizing:border-box}
 :root{
-  --bg:#faf7f2;--fg:#1c1b1a;--muted:#6d6a66;--line:#e7e1d7;--card:#fff;--accent:#e4572e;--on-accent:#fff;
+  --bg:#faf7f2;--fg:#1c1b1a;--muted:#6d6a66;--line:#e7e1d7;--card:#fff;--accent:#2b44ff;--on-accent:#fff;
   --radius:14px;--wrap:1120px;--gutter:clamp(20px,4vw,40px);
   --sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",sans-serif;
   --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",ui-serif,Georgia,serif;

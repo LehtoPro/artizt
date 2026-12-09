@@ -40,7 +40,7 @@ collections:
           - { name: bio, label: Bio, widget: text, hint: 'Separate paragraphs with an empty line.' }
           - { name: avatar, label: Profile picture, widget: image, required: false }
           - { name: hero_image, label: Hero image, widget: image, required: false, hint: 'Used by the Canvas template as the full-width background. Wide images (at least 2000 px) look best. If empty, your first work is used.' }
-          - { name: accent, label: Accent colour, widget: color, default: '#e4572e' }
+          - { name: accent, label: Accent colour, widget: color, default: '#2b44ff' }
           - { name: email, label: Public email, widget: string, required: false }
           - name: links
             label: Links
