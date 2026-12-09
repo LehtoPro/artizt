@@ -11,5 +11,9 @@
   },
   // Provisioned automatically by the Deploy to Cloudflare button.
   "kv_namespaces": [{ "binding": "CRM" }],
-  "observability": { "enabled": true }
+  "observability": { "enabled": true },
+  // Worker Previews: each PR gets its own preview URL via `wrangler preview`.
+  // Previews start without the CRM store, so the contact form there reports
+  // storage as not configured instead of writing to production data.
+  "previews": {}
 }
