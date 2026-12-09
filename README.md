@@ -38,6 +38,18 @@ All templates support light and dark mode and use your accent colour. Try one lo
    with access to *only your new repository* and **Contents: Read and write**.
 3. **Contacts:** go to *Contacts* and sign in with the `ADMIN_PASSWORD` you chose during deploy.
 
+### GitHub sign-in (optional)
+
+*Sign in with token* (above) always works. To get a **Sign in with GitHub** button that works instead, give your site its own GitHub OAuth app:
+
+1. Go to [GitHub → Settings → Developer settings → OAuth Apps → New OAuth App](https://github.com/settings/applications/new).
+   - *Homepage URL:* your site, e.g. `https://my-artist-profile.vercel.app`
+   - *Authorization callback URL:* the same address followed by `/api/callback`, e.g. `https://my-artist-profile.vercel.app/api/callback`
+2. Click *Register application*, then *Generate a new client secret*.
+3. In your host, add the environment variables `GITHUB_CLIENT_ID` and `GITHUB_CLIENT_SECRET` (as a secret) and redeploy.
+
+The sign-in runs through your own site (`/api/auth` and `/api/callback`), not Netlify. If you later move to a custom domain, update both URLs in the OAuth app.
+
 ### Where CRM data is stored
 
 | Host | Storage | Setup |
@@ -54,6 +66,7 @@ CRM data never goes into your Git repository.
 |---|---|
 | `ADMIN_PASSWORD` | **Required** for the CRM. Use a long, unique password. |
 | `NOTIFY_WEBHOOK_URL` | Slack or Discord webhook – get a message for every new enquiry. |
+| `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET` | GitHub OAuth app for *Sign in with GitHub* in the CMS. See *GitHub sign-in* above. |
 | `GITHUB_REPO` | `owner/name` – only needed if the CMS can't detect your repo automatically. |
 | `CMS_BRANCH` | Branch the CMS commits to (default: the deployed branch). |
 

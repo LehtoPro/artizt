@@ -9,7 +9,14 @@
   <link href="config.yml" type="application/yaml" rel="cms-config-url">
 </head>
 <body>
-  <!-- Sveltia CMS: Git-based, stores content as JSON in this repository. Sign in with a GitHub token. -->
+  <!-- Sveltia CMS: Git-based, stores content as JSON in this repository.
+       "Sign in with GitHub" uses this site's own /api/auth (see README → GitHub sign-in);
+       "Sign in with token" always works. -->
+  <script>window.CMS_MANUAL_INIT = true;</script>
   <script src="https://unpkg.com/@sveltia/cms/dist/sveltia-cms.js"></script>
+  <script>
+    // Merged into config.yml: use this site's API as the OAuth client instead of Netlify.
+    CMS.init({ config: { backend: { base_url: location.origin, auth_endpoint: 'api/auth' } } });
+  </script>
 </body>
 </html>
