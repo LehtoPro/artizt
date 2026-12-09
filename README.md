@@ -33,14 +33,14 @@ All templates support light and dark mode and use your accent colour. Try one lo
 ## After deploying
 
 1. **Open `/admin/`** on your new site.
-2. **Content:** go to *Content*, choose *Sign in with token*, and paste a GitHub
+2. **Content:** go to *Content*, choose *Sign In Using Access Token*, and paste a GitHub
    [fine-grained personal access token](https://github.com/settings/personal-access-tokens/new)
    with access to *only your new repository* and **Contents: Read and write**.
 3. **Contacts:** go to *Contacts* and sign in with the `ADMIN_PASSWORD` you chose during deploy.
 
 ### GitHub sign-in (optional)
 
-*Sign in with token* (above) always works. To get a **Sign in with GitHub** button that works instead, give your site its own GitHub OAuth app:
+*Sign In Using Access Token* (above) always works. To get a **Sign in with GitHub** button that works instead, give your site its own GitHub OAuth app:
 
 1. Go to [GitHub → Settings → Developer settings → OAuth Apps → New OAuth App](https://github.com/settings/applications/new).
    - *Homepage URL:* your site, e.g. `https://my-artist-profile.vercel.app`
